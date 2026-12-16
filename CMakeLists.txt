@@ -19,4 +19,8 @@ target_include_directories(json INTERFACE include/json)
 add_library(acheron INTERFACE)
 target_include_directories(acheron INTERFACE include/acheron)
 
-target_link_libraries(holowil PRIVATE argparse json acheron)
+set(CPR_CURL_USE_LIBPSL OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${CMAKE_SOURCE_DIR}/include/cpr-1.15.1")
+
+target_link_libraries(holowil PRIVATE argparse json acheron cpr)
