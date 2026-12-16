@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 namespace acheron {
-	const std::string bin;
+	extern const std::string bin;
 }

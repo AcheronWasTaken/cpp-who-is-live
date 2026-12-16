@@ -7,6 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/../dist")
 add_executable(holowil
 	src/main.cpp
 	src/cmd.cpp
+	src/bin.cpp
 )
 
 add_library(argparse INTERFACE)
@@ -16,6 +17,6 @@ add_library(json INTERFACE)
 target_include_directories(json INTERFACE include/json)
 
 add_library(acheron INTERFACE)
-target_include_directories(cmd INTERFACE include/acheron)
+target_include_directories(acheron INTERFACE include/acheron)
 
 target_link_libraries(holowil PRIVATE argparse json acheron)
